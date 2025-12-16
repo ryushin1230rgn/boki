@@ -1,0 +1,213 @@
+[
+  {
+    "id": 1,
+    "question": "現金で商品100,000円を仕入れた。",
+    "debitOptions": ["仕入", "現金", "売掛金", "備品", "買掛金"],
+    "creditOptions": ["現金", "買掛金", "売上", "支払手数料", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"100000"}], "credit": [{"account":0, "amount":"100000"}] }
+  },
+  {
+    "id": 2,
+    "question": "商品を150,000円で掛けで売上げた。",
+    "debitOptions": ["売掛金", "現金", "売上", "仕入", "受取手数料"],
+    "creditOptions": ["売上", "現金", "買掛金", "仕入", "支払手数料"],
+    "correct": { "debit": [{"account":0, "amount":"150000"}], "credit": [{"account":0, "amount":"150000"}] }
+  },
+  {
+    "id": 3,
+    "question": "備品を80,000円で現金で購入した。",
+    "debitOptions": ["備品", "現金", "支払手数料", "雑損", "仕入"],
+    "creditOptions": ["現金", "買掛金", "資本金", "借入金", "売上"],
+    "correct": { "debit": [{"account":0, "amount":"80000"}], "credit": [{"account":0, "amount":"80000"}] }
+  },
+  {
+    "id": 4,
+    "question": "銀行から200,000円を借り入れた（現金で受け取り）。",
+    "debitOptions": ["現金", "借入金", "資本金", "受取利息", "雑収入"],
+    "creditOptions": ["借入金", "現金", "資本金", "支払利息", "売上"],
+    "correct": { "debit": [{"account":0, "amount":"200000"}], "credit": [{"account":0, "amount":"200000"}] }
+  },
+  {
+    "id": 5,
+    "question": "売掛金120,000円を現金で回収した。",
+    "debitOptions": ["現金", "売掛金", "売上", "貸倒引当金", "雑収入"],
+    "creditOptions": ["売掛金", "現金", "売上", "買掛金", "支払手数料"],
+    "correct": { "debit": [{"account":0, "amount":"120000"}], "credit": [{"account":0, "amount":"120000"}] }
+  },
+  {
+    "id": 6,
+    "question": "家賃72,000円を現金で支払った（当月分）。",
+    "debitOptions": ["支払家賃", "現金", "前払家賃", "未払家賃", "雑費"],
+    "creditOptions": ["現金", "支払家賃", "買掛金", "未払費用", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"72000"}], "credit": [{"account":0, "amount":"72000"}] }
+  },
+  {
+    "id": 7,
+    "question": "受取手数料8,000円を現金で受け取った。",
+    "debitOptions": ["現金", "受取手数料", "支払手数料", "雑費", "売上"],
+    "creditOptions": ["受取手数料", "現金", "雑収入", "売上", "仕入"],
+    "correct": { "debit": [{"account":0, "amount":"8000"}], "credit": [{"account":0, "amount":"8000"}] }
+  },
+  {
+    "id": 8,
+    "question": "買掛金90,000円を現金で支払った。",
+    "debitOptions": ["買掛金", "現金", "仕入", "売掛金", "支払手数料"],
+    "creditOptions": ["現金", "買掛金", "仕入", "売上", "借入金"],
+    "correct": { "debit": [{"account":0, "amount":"90000"}], "credit": [{"account":0, "amount":"90000"}] }
+  },
+  {
+    "id": 9,
+    "question": "資本金500,000円を現金で出資された。",
+    "debitOptions": ["現金", "資本金", "借入金", "雑収入", "売上"],
+    "creditOptions": ["資本金", "現金", "借入金", "受取利息", "売上"],
+    "correct": { "debit": [{"account":0, "amount":"500000"}], "credit": [{"account":0, "amount":"500000"}] }
+  },
+  {
+    "id": 10,
+    "question": "商品を180,000円で現金で売上げた。",
+    "debitOptions": ["現金", "売掛金", "売上", "仕入", "受取手数料"],
+    "creditOptions": ["売上", "現金", "買掛金", "仕入", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"180000"}], "credit": [{"account":0, "amount":"180000"}] }
+  },
+  {
+    "id": 11,
+    "question": "広告宣伝費30,000円を掛けで支払った（未払計上）。",
+    "debitOptions": ["広告宣伝費", "未払費用", "現金", "前払費用", "雑費"],
+    "creditOptions": ["未払費用", "広告宣伝費", "買掛金", "現金", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"30000"}], "credit": [{"account":0, "amount":"30000"}] }
+  },
+  {
+    "id": 12,
+    "question": "貸倒引当金15,000円を設定した。",
+    "debitOptions": ["貸倒引当金繰入", "貸倒引当金", "売掛金", "雑費", "営業外費用"],
+    "creditOptions": ["貸倒引当金", "貸倒引当金繰入", "現金", "売掛金", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"15000"}], "credit": [{"account":0, "amount":"15000"}] }
+  },
+  {
+    "id": 13,
+    "question": "減価償却費（備品）48,000円を計上した。",
+    "debitOptions": ["減価償却費", "備品", "減価償却累計額", "雑費", "営業外費用"],
+    "creditOptions": ["減価償却累計額", "備品", "減価償却費", "現金", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"48000"}], "credit": [{"account":0, "amount":"48000"}] }
+  },
+  {
+    "id": 14,
+    "question": "支払利息12,000円を現金で支払った。",
+    "debitOptions": ["支払利息", "現金", "受取利息", "借入金", "雑費"],
+    "creditOptions": ["現金", "支払利息", "借入金", "受取利息", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"12000"}], "credit": [{"account":0, "amount":"12000"}] }
+  },
+  {
+    "id": 15,
+    "question": "前払家賃60,000円を現金で支払った（6ヶ月分）。",
+    "debitOptions": ["前払家賃", "支払家賃", "現金", "未払家賃", "雑費"],
+    "creditOptions": ["現金", "前払家賃", "支払家賃", "未払費用", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"60000"}], "credit": [{"account":0, "amount":"60000"}] }
+  },
+  {
+    "id": 16,
+    "question": "売上割戻し5,000円を現金で返金した。",
+    "debitOptions": ["売上割戻", "現金", "売上", "仕入割戻", "雑費"],
+    "creditOptions": ["現金", "売上割戻", "売上", "買掛金", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"5000"}], "credit": [{"account":0, "amount":"5000"}] }
+  },
+  {
+    "id": 17,
+    "question": "消耗品5,000円を現金で購入し、即時費用処理した。",
+    "debitOptions": ["消耗品費", "消耗品", "現金", "備品", "雑費"],
+    "creditOptions": ["現金", "消耗品費", "買掛金", "備品", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"5000"}], "credit": [{"account":0, "amount":"5000"}] }
+  },
+  {
+    "id": 18,
+    "question": "期末商品棚卸高は250,000円であった。",
+    "debitOptions": ["繰越商品", "仕入", "期首商品棚卸高", "売上原価", "雑費"],
+    "creditOptions": ["繰越商品", "仕入", "期首商品棚卸高", "売上原価", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"250000"}], "credit": [{"account":0, "amount":"250000"}] }
+  },
+  {
+    "id": 19,
+    "question": "保険料36,000円を1年分前払いした（現金）。",
+    "debitOptions": ["前払保険料", "保険料", "現金", "支払保険料", "雑費"],
+    "creditOptions": ["現金", "前払保険料", "保険料", "未払費用", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"36000"}], "credit": [{"account":0, "amount":"36000"}] }
+  },
+  {
+    "id": 20,
+    "question": "当期純利益450,000円を計上し、繰越利益剰余金に振り替えた。",
+    "debitOptions": ["損益", "繰越利益剰余金", "資本金", "雑費", "現金"],
+    "creditOptions": ["繰越利益剰余金", "損益", "資本金", "雑収入", "売上"],
+    "correct": { "debit": [{"account":0, "amount":"450000"}], "credit": [{"account":0, "amount":"450000"}] }
+  },
+  {
+    "id": 21,
+    "question": "現金で商品80,000円と備品20,000円を購入した。",
+    "debitOptions": ["仕入", "備品", "現金", "売掛金", "買掛金"],
+    "creditOptions": ["現金", "買掛金", "売上", "支払手数料", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"80000"}, {"account":1, "amount":"20000"}], "credit": [{"account":0, "amount":"100000"}] }
+  },
+  {
+    "id": 22,
+    "question": "売掛金100,000円と受取手数料5,000円を現金で回収した。",
+    "debitOptions": ["現金", "売掛金", "受取手数料", "雑収入", "売上"],
+    "creditOptions": ["売掛金", "現金", "受取手数料", "買掛金", "支払手数料"],
+    "correct": { "debit": [{"account":0, "amount":"105000"}], "credit": [{"account":0, "amount":"100000"}, {"account":2, "amount":"5000"}] }
+  },
+  {
+    "id": 23,
+    "question": "商品を200,000円で掛けで売り、送料2,000円を負担した。",
+    "debitOptions": ["売掛金", "現金", "売上", "仕入", "送料"],
+    "creditOptions": ["売上", "現金", "買掛金", "仕入", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"200000"}], "credit": [{"account":0, "amount":"200000"}, {"account":4, "amount":"2000"}] }
+  },
+  {
+    "id": 24,
+    "question": "買掛金150,000円を現金で支払い、支払手数料3,000円を負担した。",
+    "debitOptions": ["買掛金", "現金", "仕入", "売掛金", "支払手数料"],
+    "creditOptions": ["現金", "買掛金", "仕入", "売上", "借入金"],
+    "correct": { "debit": [{"account":0, "amount":"150000"}, {"account":4, "amount":"3000"}], "credit": [{"account":0, "amount":"153000"}] }
+  },
+  {
+    "id": 25,
+    "question": "現金で商品50,000円、備品30,000円、消耗品10,000円を購入した。",
+    "debitOptions": ["仕入", "備品", "消耗品", "現金", "買掛金"],
+    "creditOptions": ["現金", "買掛金", "売上", "支払手数料", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"50000"}, {"account":1, "amount":"30000"}, {"account":2, "amount":"10000"}], "credit": [{"account":0, "amount":"90000"}] }
+  },
+  {
+    "id": 26,
+    "question": "売上200,000円のうち、100,000円を現金、残りを掛けで受け取った。",
+    "debitOptions": ["現金", "売掛金", "売上", "仕入", "受取手数料"],
+    "creditOptions": ["売上", "現金", "買掛金", "仕入", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"100000"}, {"account":1, "amount":"100000"}], "credit": [{"account":0, "amount":"200000"}] }
+  },
+  {
+    "id": 27,
+    "question": "従業員に給与150,000円を現金で支払った（源泉税5,000円源泉徴収）。",
+    "debitOptions": ["給与", "現金", "預り金", "雑費", "未払給与"],
+    "creditOptions": ["現金", "給与", "預り金", "借入金", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"150000"}], "credit": [{"account":0, "amount":"145000"}, {"account":2, "amount":"5000"}] }
+  },
+  {
+    "id": 28,
+    "question": "商品を300,000円で掛けで売り、売上値引10,000円を認めた。",
+    "debitOptions": ["売掛金", "現金", "売上値引", "仕入", "雑費"],
+    "creditOptions": ["売上", "現金", "買掛金", "売上値引", "雑費"],
+    "correct": { "debit": [{"account":0, "amount":"290000"}], "credit": [{"account":0, "amount":"300000"}, {"account":2, "amount":"10000"}] }
+  },
+  {
+    "id": 29,
+    "question": "現金で家賃60,000円と水道光熱費20,000円を支払った。",
+    "debitOptions": ["支払家賃", "水道光熱費", "現金", "前払費用", "雑費"],
+    "creditOptions": ["現金", "支払家賃", "買掛金", "未払費用", "資本金"],
+    "correct": { "debit": [{"account":0, "amount":"60000"}, {"account":1, "amount":"20000"}], "credit": [{"account":0, "amount":"80000"}] }
+  },
+  {
+    "id": 30,
+    "question": "借入金100,000円を返済し、利息2,000円を現金で支払った。",
+    "debitOptions": ["借入金", "支払利息", "現金", "雑費", "未払利息"],
+    "creditOptions": ["現金", "借入金", "受取利息", "資本金", "売上"],
+    "correct": { "debit": [{"account":0, "amount":"100000"}, {"account":1, "amount":"2000"}], "credit": [{"account":0, "amount":"102000"}] }
+  }
+ 
+]

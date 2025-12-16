@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>簿記クイズ コンパクト版｜模範解答付き</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --main-font-size: 1.1em;     /* 全体の文字サイズを小さく */
+    --header-font-size: 1.3em;   /* 問題文 */
+    --button-font-size: 1.2em;   /* ボタン */
+  }
+
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", sans-serif;
+    background: #f5f9ff;
+    color: #333;
+    margin: 0;
+    padding: 15px;
+    line-height: 1.5;
+  }
+  h1 {
+    text-align: center;
+    margin: 30px 0 15px;
+    font-size: 2.2em;
+    color: #1565c0;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .question-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    padding: 25px;
+    margin-bottom: 40px;
+  }
+  .question-header {
+    font-size: var(--header-font-size);
+    font-weight: bold;
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(25,118,210,0.3);
+  }
+
+  .journal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  }
+  .journal-table th {
+    background: #1976d2;
+    color: white;
+    padding: 14px;
+    font-size: 1.15em;
+    font-weight: bold;
+  }
+  .journal-table td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #e8f4ff;
+  }
+
+  .account-select, .amount-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #bbdefb;
+    border-radius: 10px;
+    font-size: var(--main-font-size);
+    font-weight: 600;
+    box-sizing: border-box;
+    transition: all 0.2s;
+  }
+  .amount-input { text-align: right; color: #1565c0; }
+  .account-select:focus, .amount-input:focus {
+    border-color: #1976d2;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(25,118,210,0.2);
+  }
+
+  .add-row { text-align: center; margin: 20px 0; }
+  .add-row button {
+    padding: 10px 40px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: var(--button-font-size);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(76,175,80,0.3);
+  }
+  .add-row button:hover { background: #388e3c; }
+
+  .remove-row {
+    font-size: 1.8em;
+    color: #e53935;
+    cursor: pointer;
+    width: 50px;
+  }
+
+  .action-buttons { text-align: center; margin: 60px 0; }
+  .btn-large {
+    font-size: 1.6em;
+    padding: 18px 70px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 12px 35px rgba(25,118,210,0.4);
+  }
+  .btn-large:hover { background: #1565c0; }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; z-index: 1000; }
+  .modal-content {
+    background: white;
+    max-width: 1100px;
+    width: 94%;
+    max-height: 94vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  }
+  .close-modal { float: right; font-size: 3em; cursor: pointer; color: #ccc; }
+  .score { text-align: center; font-size: 3.5em; margin: 50px 0; color: #1976d2; font-weight: bold; }
+
+  .comparison {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fdff;
+    border-radius: 16px;
+    border: 3px solid #bbdefb;
+  }
+  .user-answer { background: #fff8e1; padding: 20px; border-radius: 12px; margin: 15px 0; border-left: 8px solid #ff9800; }
+  .correct-answer { background: #e8f5e9; padding: 20px; border-radius: 12px; margin: 15px 0; border-left: 8px solid #4caf50; }
+  .answer-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: var(--main-font-size); }
+  .answer-table th { background: #1976d2; color: white; padding: 12px; }
+  .answer-table td { padding: 10px; text-align: center; border-bottom: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>簿記クイズ </h1>
+  <p class="subtitle">・模範解答付き</p>
+  <div id="questions"></div>
+
+  <div class="action-buttons">
+    <button class="btn-large" onclick="showResults()">採点＆模範解答を見る</button>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="this.parentElement.parentElement.style.display='none'">×</span>
+    <h2 style="text-align:center;color:#1976d2;font-size:2.5em;margin-top:0;">採点結果</h2>
+    <div class="score" id="score"></div>
+    <div id="results"></div>
+    <div style="text-align:center;margin:60px 0;">
+      <button class="btn-large" style="background:#4caf50;" onclick="location.reload()">もう一度10問挑戦！</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let allQ = [], curQ = [], user = [];
+
+fetch('questions.json')
+  .then(r => r.json())
+  .then(data => { allQ = data; start(); })
+  .catch(() => document.getElementById("questions").innerHTML = "<p style='color:red;text-align:center;'>questions.json が見つかりません</p>");
+
+function start() {
+  curQ = [...allQ].sort(() => Math.random() - 0.5).slice(0, 10);
+  curQ.forEach((q, i) => q.no = i + 1);
+  user = curQ.map(() => []);
+  render();
+}
+
+function render() {
+  const c = document.getElementById("questions");
+  c.innerHTML = "";
+  curQ.forEach((q, i) => {
+    const d = document.createElement("div");
+    d.className = "question-card";
+    d.innerHTML = `
+      <div class="question-header">第${q.no}問　${q.question}</div>
+      <table class="journal-table" id="t${i}">
+        <thead><tr><th>借方科目</th><th>借方金額</th><th>貸方科目</th><th>貸方金額</th><th></th></tr></thead>
+        <tbody id="b${i}">
+          <tr>
+            <td><select class="account-select" data-i="${i}" data-s="d"><option value="">--選択--</option>${q.debitOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+            <td><input type="text" class="amount-input" data-i="${i}" data-s="d" placeholder="0"></td>
+            <td><select class="account-select" data-i="${i}" data-s="c"><option value="">--選択--</option>${q.creditOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+            <td><input type="text" class="amount-input" data-i="${i}" data-s="c" placeholder="0"></td>
+            <td class="remove-row" style="display:none;" onclick="this.parentNode.remove();save()">×</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="add-row"><button onclick="add(${i})">+ 行を追加</button></div>
+      <div style="text-align:right;margin-top:15px;"><button onclick="clearAll(${i})" style="padding:10px 24px;background:#999;color:#fff;border:none;border-radius:10px;font-size:1em;">全行クリア</button></div>
+    `;
+    c.appendChild(d);
+  });
+  bind();
+}
+
+function bind() {
+  document.querySelectorAll(".amount-input").forEach(el => {
+    el.oninput = function() {
+      this.value = this.value.replace(/[^0-9]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      save();
+    };
+  });
+  document.querySelectorAll(".account-select").forEach(el => el.onchange = save);
+}
+
+function add(i) {
+  const tb = document.getElementById(`b${i}`);
+  const tr = tb.insertRow();
+  const q = curQ[i];
+  tr.innerHTML = `<td><select class="account-select" data-i="${i}" data-s="d"><option value="">--選択--</option>${q.debitOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+    <td><input type="text" class="amount-input" data-i="${i}" data-s="d" placeholder="0"></td>
+    <td><select class="account-select" data-i="${i}" data-s="c"><option value="">--選択--</option>${q.creditOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+    <td><input type="text" class="amount-input" data-i="${i}" data-s="c" placeholder="0"></td>
+    <td class="remove-row" onclick="this.parentNode.remove();save()">×</td>`;
+  tb.querySelectorAll(".remove-row").forEach(x => x.style.display = "table-cell");
+  bind();
+  save();
+}
+
+function clearAll(i) {
+  const tb = document.getElementById(`b${i}`);
+  const q = curQ[i];
+  tb.innerHTML = `<tr>
+    <td><select class="account-select" data-i="${i}" data-s="d"><option value="">--選択--</option>${q.debitOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+    <td><input type="text" class="amount-input" data-i="${i}" data-s="d" placeholder="0"></td>
+    <td><select class="account-select" data-i="${i}" data-s="c"><option value="">--選択--</option>${q.creditOptions.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></td>
+    <td><input type="text" class="amount-input" data-i="${i}" data-s="c" placeholder="0"></td>
+    <td class="remove-row" style="display:none;">×</td>
+  </tr>`;
+  user[i] = [];
+  bind();
+}
+
+function save() {
+  user.forEach((_, i) => {
+    const rows = document.querySelectorAll(`#b${i} tr`);
+    const a = [];
+    rows.forEach(r => {
+      const ds = r.querySelector(`select[data-s="d"]`);
+      const da = r.querySelector(`input[data-s="d"]`);
+      const cs = r.querySelector(`select[data-s="c"]`);
+      const ca = r.querySelector(`input[data-s="c"]`);
+      if (ds && ds.value !== "") a.push({side: "debit", account: +ds.value, amount: (da.value || "0").replace(/,/g, "")});
+      if (cs && cs.value !== "") a.push({side: "credit", account: +cs.value, amount: (ca.value || "0").replace(/,/g, "")});
+    });
+    user[i] = a;
+  });
+}
+
+function showResults() {
+  save();
+  let correct = 0;
+  const res = document.getElementById("results");
+  res.innerHTML = "";
+  curQ.forEach((q, i) => {
+    const u = user[i];
+    const cDebit = (q.correct.debit || []).map(x => ({side: "debit", name: q.debitOptions[x.account], amount: x.amount}));
+    const cCredit = (q.correct.credit || []).map(x => ({side: "credit", name: q.creditOptions[x.account], amount: x.amount}));
+    const correctAll = [...cDebit, ...cCredit].sort((a,b) => a.side.localeCompare(b.side) || a.name.localeCompare(b.name));
+    const userAll = u.map(x => ({side: x.side, name: x.side === "debit" ? q.debitOptions[x.account] : q.creditOptions[x.account], amount: x.amount}))
+                     .sort((a,b) => a.side.localeCompare(b.side) || a.name.localeCompare(b.name));
+    const ok = JSON.stringify(correctAll) === JSON.stringify(userAll);
+    if (ok) correct++;
+
+    const div = document.createElement("div");
+    div.className = "comparison";
+    div.innerHTML = `
+      <h3 style="color:#1976d2;font-size:1.4em;">第${q.no}問　${q.question}</h3>
+      <div style="font-size:2.2em;color:${ok?'#4caf50':'#f44336'};margin:20px 0;font-weight:bold;">${ok?"正解！":"不正解"}</div>
+      <div class="user-answer"><strong>あなたの回答</strong>${userAll.length===0?"<p>（未記入）</p>":`<table class="answer-table"><tr><th>借方</th><th>金額</th><th>貸方</th><th>金額</th></tr>${userAll.map(e=>`<tr><td>${e.side==="debit"?e.name:""}</td><td>${e.side==="debit"?Number(e.amount).toLocaleString()+"円":""}</td><td>${e.side==="credit"?e.name:""}</td><td>${e.side==="credit"?Number(e.amount).toLocaleString()+"円":""}</td></tr>`).join('')}</table>`}</div>
+      <div class="correct-answer"><strong>模範解答</strong><table class="answer-table"><tr><th>借方</th><th>金額</th><th>貸方</th><th>金額</th></tr>${correctAll.map(e=>`<tr><td>${e.side==="debit"?e.name:""}</td><td>${e.side==="debit"?Number(e.amount).toLocaleString()+"円":""}</td><td>${e.side==="credit"?e.name:""}</td><td>${e.side==="credit"?Number(e.amount).toLocaleString()+"円":""}</td></tr>`).join('')}</table></div>
+    `;
+    res.appendChild(div);
+  });
+  document.getElementById("score").textContent = `${correct}/10 問正解！`;
+  document.getElementById("modal").style.display = "flex";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
